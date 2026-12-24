@@ -142,7 +142,7 @@ async function sendMessage() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/chat",
+            "/chat",
             {
                 method: "POST",
 
@@ -388,7 +388,7 @@ async function renderProgress() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/weekly-progress",
+            "/weekly-progress",
             {
                 credentials:"include"
             }
@@ -768,7 +768,7 @@ Use simple language and actionable steps.
             try {
 
                 const response = await fetch(
-                    "http://127.0.0.1:5000/chat",
+                    "/chat",
                     {
                         method: "POST",
 
@@ -991,7 +991,7 @@ mobileMenu.addEventListener("click", function() {
         const count = Number(document.getElementById("assessmentCount").value);
 
         try {
-            const response = await fetch("http://127.0.0.1:5000/generate-assessment", {
+            const response = await fetch("/generate-assessment", {
                 method: "POST",
                 credentials:"include",
                 headers: {
@@ -1123,7 +1123,7 @@ async function submitAssessment() {
 
     try {
         const response = await fetch(
-            "http://127.0.0.1:5000/submit-assessment",
+            "/submit-assessment",
             {
                 method: "POST",
                 credentials: "include",
@@ -1294,7 +1294,7 @@ signupForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/register", {
+        const response = await fetch("/register", {
             method: "POST",
             credentials: "include",
             headers: {
@@ -1339,7 +1339,7 @@ loginForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:5000/login", {
+        const response = await fetch("/login", {
             method: "POST",
             credentials: "include",
             headers: {
