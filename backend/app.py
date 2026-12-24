@@ -4,7 +4,7 @@ import sqlite3
 from datetime import datetime
 import json
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify,send_from_directory
 from flask_cors import CORS
 from google import genai
 from google.genai import types
@@ -256,9 +256,18 @@ Every response must address what the user actually requested.
 
 @app.route("/")
 def home():
+    return send_from_directory(
+        Path(__file__).resolve().parent.parent,
+        "index.html"
+    )
 
-    return "Career Growth AI Backend is Running!"
 
+@app.route("/<path:filename>")
+def frontend_files(filename):
+    return send_from_directory(
+        Path(__file__).resolve().parent.parent,
+        filename
+    )
 
 # =========================================
 # 6. NORMAL AI CHAT
